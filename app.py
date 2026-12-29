@@ -13,6 +13,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 
+from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -21,6 +22,7 @@ import streamlit as st
 CHART_HISTOGRAM = "Histograma"
 CHART_BOXPLOT = "Boxplot"
 CHART_BAR = "Gráfico de barras"
+QUANTITATIVE_CHARTS = frozenset({CHART_HISTOGRAM, CHART_BOXPLOT})
 
 VIEW_TABS = "Todas (Abas)"
 VIEW_DATA = "Visualização dos dados"
@@ -37,6 +39,30 @@ class SummaryMetrics:
     minimum: float
     maximum: float
     std: float | None
+
+
+@dataclass(frozen=True)
+class DataViewOptions:
+    """Opções de exibição da seção de dados configuradas na barra lateral."""
+
+    row_limit: int
+    show_full_table: bool
+    show_extra_info: bool
+    inspected_column: str
+
+
+def _extract_numeric_series(df: pd.DataFrame, column: str) -> pd.Series:
+    """Extrai valores numéricos não nulos de uma Variável Quantitativa."""
+    if column not in df.columns or df.empty:
+        return pd.Series(dtype="float64")
+    return pd.to_numeric(df[column], errors="coerce").dropna()
+
+
+def _create_styled_figure() -> tuple[Figure, Axes]:
+    """Cria uma figura Matplotlib padronizada com grade horizontal suave."""
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    ax.grid(axis="y", linestyle="--", alpha=0.4)
+    return fig, ax
 
 
 def load_csv(raw_bytes: bytes) -> pd.DataFrame:
@@ -85,9 +111,7 @@ def filter_by_category(
 
 def compute_summary_metrics(df: pd.DataFrame, column: str) -> SummaryMetrics | None:
     """Calcula média, mediana, mínimo, máximo e desvio padrão ignorando valores ausentes."""
-    if column not in df.columns:
-        return None
-    series = pd.to_numeric(df[column], errors="coerce").dropna()
+    series = _extract_numeric_series(df, column)
     if series.empty:
         return None
     std_val = float(series.std()) if len(series) >= 2 else None
@@ -119,23 +143,22 @@ def build_chart(
         return None
 
     if chart_type == CHART_HISTOGRAM:
-        series = pd.to_numeric(df[column], errors="coerce").dropna()
+        series = _extract_numeric_series(df, column)
         if series.empty:
             return None
-        fig, ax = plt.subplots(figsize=(8, 4.5))
+        fig, ax = _create_styled_figure()
         ax.hist(series, bins=bins, color="#2563EB", edgecolor="black", alpha=0.85)
         ax.set_title(f"Distribuição de {column}")
         ax.set_xlabel(column)
         ax.set_ylabel("Frequência")
-        ax.grid(axis="y", linestyle="--", alpha=0.4)
         fig.tight_layout()
         return fig
 
     if chart_type == CHART_BOXPLOT:
-        series = pd.to_numeric(df[column], errors="coerce").dropna()
+        series = _extract_numeric_series(df, column)
         if series.empty:
             return None
-        fig, ax = plt.subplots(figsize=(8, 4.5))
+        fig, ax = _create_styled_figure()
         ax.boxplot(
             series,
             patch_artist=True,
@@ -145,8 +168,8 @@ def build_chart(
         ax.set_title(f"Boxplot de {column}")
         ax.set_xticks([1])
         ax.set_xticklabels([column])
+        ax.set_xlabel("Variável analisada")
         ax.set_ylabel(column)
-        ax.grid(axis="y", linestyle="--", alpha=0.4)
         fig.tight_layout()
         return fig
 
@@ -154,13 +177,12 @@ def build_chart(
         counts = df[column].dropna().astype(str).value_counts()
         if counts.empty:
             return None
-        fig, ax = plt.subplots(figsize=(8, 4.5))
+        fig, ax = _create_styled_figure()
         ax.bar(counts.index, counts.values, color="#0D9488", edgecolor="black", alpha=0.85)
         ax.set_title(f"Frequência por categoria em {column}")
         ax.set_xlabel(column)
         ax.set_ylabel("Frequência")
         ax.tick_params(axis="x", rotation=25)
-        ax.grid(axis="y", linestyle="--", alpha=0.4)
         fig.tight_layout()
         return fig
 
@@ -177,13 +199,22 @@ def export_filtered_csv(df: pd.DataFrame) -> bytes:
 # ---------------------------------------------------------------------------
 
 
+def _build_metadata_table(df: pd.DataFrame) -> pd.DataFrame:
+    """Monta tabela de metadados (tipos, nulos e distintos) da base."""
+    return pd.DataFrame(
+        {
+            "Coluna": df.columns,
+            "Tipo de dado": [str(dtype) for dtype in df.dtypes],
+            "Valores nulos": df.isna().sum().values,
+            "Valores distintos": df.nunique(dropna=True).values,
+        }
+    )
+
+
 def _render_data_section(
     df_original: pd.DataFrame,
     df_filtered: pd.DataFrame,
-    row_limit: int,
-    show_full_table: bool,
-    show_extra_info: bool,
-    inspected_column: str,
+    options: DataViewOptions,
 ) -> None:
     """Renderiza a seção de visualização, filtragem e exportação dos dados."""
     st.header("Visualização e Filtragem dos Dados")
@@ -193,6 +224,16 @@ def _render_data_section(
     col2.metric("Registros na Base Filtrada", f"{len(df_filtered)}")
     col3.metric("Colunas disponíveis", f"{df_original.shape[1]}")
 
+    if options.inspected_column in df_filtered.columns:
+        series = df_filtered[options.inspected_column]
+        non_null_count = int(series.notna().sum())
+        unique_count = int(series.nunique(dropna=True))
+        st.info(
+            f"Variável em destaque **{options.inspected_column}** "
+            f"(tipo `{series.dtype}`): {non_null_count} valores válidos e "
+            f"{unique_count} valores distintos na Base Filtrada."
+        )
+
     if df_filtered.empty:
         st.warning(
             "Nenhum registro corresponde às categorias selecionadas no Filtro Categórico. "
@@ -201,32 +242,15 @@ def _render_data_section(
     else:
         st.subheader(
             "Base Filtrada completa"
-            if show_full_table
-            else f"Primeiras {min(row_limit, len(df_filtered))} linhas da Base Filtrada"
+            if options.show_full_table
+            else f"Primeiras {min(options.row_limit, len(df_filtered))} linhas da Base Filtrada"
         )
-        preview = df_filtered if show_full_table else df_filtered.head(row_limit)
-        st.dataframe(preview, width="stretch")
+        preview = df_filtered if options.show_full_table else df_filtered.head(options.row_limit)
+        st.dataframe(preview)
 
-    if show_extra_info:
-        st.subheader("Informações adicionais da base")
-        info_df = pd.DataFrame(
-            {
-                "Coluna": df_filtered.columns,
-                "Tipo de dado": [str(dtype) for dtype in df_filtered.dtypes],
-                "Valores nulos (filtrados)": df_filtered.isna().sum().values,
-                "Valores únicos (filtrados)": df_filtered.nunique(dropna=True).values,
-            }
-        )
-        st.dataframe(info_df, width="stretch")
-
-        if inspected_column in df_filtered.columns:
-            non_null_count = int(df_filtered[inspected_column].notna().sum())
-            unique_count = int(df_filtered[inspected_column].nunique(dropna=True))
-            st.info(
-                f"Variável em destaque **{inspected_column}**: "
-                f"{non_null_count} valores válidos e {unique_count} valores distintos "
-                f"na Base Filtrada."
-            )
+    if options.show_extra_info:
+        st.subheader("Informações adicionais da Base Filtrada")
+        st.dataframe(_build_metadata_table(df_filtered))
 
     st.divider()
     st.subheader("Exportação dos dados filtrados")
@@ -282,7 +306,7 @@ def _render_statistics_section(
     if desc_table.empty:
         st.info("Sem dados numéricos suficientes para gerar a tabela descritiva.")
     else:
-        st.dataframe(desc_table.round(2), width="stretch")
+        st.dataframe(desc_table.round(2))
 
 
 def _render_charts_section(
@@ -304,7 +328,7 @@ def _render_charts_section(
     )
 
     bins = 15
-    if chart_type in (CHART_HISTOGRAM, CHART_BOXPLOT):
+    if chart_type in QUANTITATIVE_CHARTS:
         if not quantitative_cols:
             st.info(
                 f"Não há Variáveis Quantitativas disponíveis para construir o {chart_type}."
@@ -391,6 +415,15 @@ def main() -> None:
 
     categorical_cols, quantitative_cols = classify_columns(df_original)
 
+    with st.expander("Metadados da Base Original carregada"):
+        st.write(
+            f"**Arquivo:** `{uploaded_file.name}` | "
+            f"**Linhas:** {df_original.shape[0]} | "
+            f"**Colunas:** {df_original.shape[1]} "
+            f"({len(categorical_cols)} categóricas, {len(quantitative_cols)} quantitativas)"
+        )
+        st.dataframe(_build_metadata_table(df_original))
+
     # --- Barra lateral (Etapa 3 e Etapa 4) ---
     st.sidebar.title("Painel de Controle")
 
@@ -415,6 +448,12 @@ def main() -> None:
     show_extra_info = st.sidebar.checkbox(
         "Mostrar informações adicionais da base",
         value=False,
+    )
+    view_options = DataViewOptions(
+        row_limit=row_limit,
+        show_full_table=show_full_table,
+        show_extra_info=show_extra_info,
+        inspected_column=inspected_column,
     )
 
     st.sidebar.divider()
@@ -442,34 +481,22 @@ def main() -> None:
         )
 
     # --- Área Principal (Etapa 7) ---
+    renderers = {
+        VIEW_DATA: lambda: _render_data_section(df_original, df_filtered, view_options),
+        VIEW_STATS: lambda: _render_statistics_section(df_filtered, quantitative_cols),
+        VIEW_CHARTS: lambda: _render_charts_section(df_filtered, categorical_cols, quantitative_cols),
+    }
+
     if view_mode == VIEW_TABS:
         tab_dados, tab_stats, tab_graficos = st.tabs(["Dados", "Estatísticas", "Gráficos"])
         with tab_dados:
-            _render_data_section(
-                df_original,
-                df_filtered,
-                row_limit,
-                show_full_table,
-                show_extra_info,
-                inspected_column,
-            )
+            renderers[VIEW_DATA]()
         with tab_stats:
-            _render_statistics_section(df_filtered, quantitative_cols)
+            renderers[VIEW_STATS]()
         with tab_graficos:
-            _render_charts_section(df_filtered, categorical_cols, quantitative_cols)
-    elif view_mode == VIEW_DATA:
-        _render_data_section(
-            df_original,
-            df_filtered,
-            row_limit,
-            show_full_table,
-            show_extra_info,
-            inspected_column,
-        )
-    elif view_mode == VIEW_STATS:
-        _render_statistics_section(df_filtered, quantitative_cols)
-    elif view_mode == VIEW_CHARTS:
-        _render_charts_section(df_filtered, categorical_cols, quantitative_cols)
+            renderers[VIEW_CHARTS]()
+    else:
+        renderers[view_mode]()
 
 
 if __name__ == "__main__":

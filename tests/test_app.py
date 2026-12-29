@@ -164,6 +164,7 @@ class TestBuildChart:
         try:
             ax = fig.axes[0]
             assert "Preco_Unitario" in ax.get_title()
+            assert ax.get_xlabel() == "Variável analisada"
             assert ax.get_ylabel() == "Preco_Unitario"
             assert len(ax.lines) > 0
         finally:
