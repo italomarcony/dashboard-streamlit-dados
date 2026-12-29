@@ -1,0 +1,121 @@
+Regiao,Categoria,Canal_Venda,Forma_Pagamento,Status_Entrega,Quantidade,Preco_Unitario,Desconto_Percentual,Valor_Total,Satisfacao_Cliente
+Nordeste,Eletrônicos,E-commerce,Pix,Em Trânsito,5,1071.74,0,5358.70,4.1
+Sudeste,Eletrônicos,Loja Física,Cartão de Crédito,Entregue,2,1100.55,20,1760.88,4.1
+Sul,Casa e Decoração,E-commerce,Cartão de Débito,Entregue,1,226.72,10,204.05,4.7
+Sudeste,Informática,E-commerce,Pix,Entregue,6,316.07,0,1896.42,4.6
+Sul,Casa e Decoração,Loja Física,Cartão de Débito,Entregue,1,405.24,5,384.98,4.5
+Centro-Oeste,Acessórios,Loja Física,Cartão de Crédito,Em Trânsito,2,50.21,10,90.38,
+Nordeste,Casa e Decoração,E-commerce,Cartão de Crédito,Entregue,2,179.96,10,323.93,2.3
+Norte,Escritório,Loja Física,Cartão de Crédito,Em Trânsito,1,336.00,0,336.00,4.4
+Sudeste,Acessórios,Loja Física,Cartão de Crédito,Entregue,5,102.38,20,409.52,3.6
+Sudeste,Eletrônicos,WhatsApp,Cartão de Crédito,Em Trânsito,2,781.27,10,1406.29,4.6
+Sul,Eletrônicos,E-commerce,Pix,Entregue,2,1206.73,0,2413.46,5.0
+Sul,Escritório,Loja Física,Pix,Entregue,3,398.41,,1195.23,3.9
+Sudeste,Escritório,E-commerce,Cartão de Crédito,Entregue,5,402.68,10,1812.06,3.5
+Norte,Casa e Decoração,Loja Física,Pix,Entregue,2,472.42,5,897.60,4.8
+Sul,Casa e Decoração,Loja Física,Pix,Entregue,6,69.54,10,375.52,5.0
+Sudeste,Informática,Loja Física,Pix,Em Trânsito,8,1014.18,5,7707.77,4.7
+Sul,Informática,Marketplace,Cartão de Crédito,Entregue,3,734.69,5,2093.87,4.7
+Nordeste,Informática,WhatsApp,Pix,Processando,22,861.57,10,17059.09,
+Sul,Escritório,E-commerce,Cartão de Crédito,Entregue,1,70.28,10,63.25,4.6
+Nordeste,Eletrônicos,E-commerce,Boleto,Entregue,4,833.03,15,2832.30,4.4
+Sudeste,Eletrônicos,Loja Física,Cartão de Crédito,Entregue,3,1133.02,0,3399.06,5.0
+Nordeste,Eletrônicos,E-commerce,Cartão de Crédito,Entregue,2,494.68,0,989.36,4.6
+Sul,Acessórios,Loja Física,Pix,Cancelado,6,154.58,5,881.11,1.2
+Sul,Eletrônicos,Loja Física,Pix,Entregue,1,1432.81,20,1146.25,4.0
+Nordeste,Casa e Decoração,WhatsApp,Cartão de Crédito,Entregue,1,166.67,0,166.67,5.0
+Nordeste,Eletrônicos,Loja Física,Cartão de Crédito,Em Trânsito,6,464.20,0,2785.20,4.3
+Sudeste,Acessórios,Loja Física,Boleto,Entregue,1,114.73,0,114.73,4.0
+Sul,Escritório,Loja Física,Boleto,Entregue,1,313.57,15,266.53,4.8
+Sul,Acessórios,Marketplace,Pix,Entregue,1,112.26,5,106.65,4.9
+Sul,Eletrônicos,E-commerce,Pix,Entregue,2,613.44,10,1104.19,2.7
+Nordeste,Eletrônicos,WhatsApp,Pix,Entregue,1,1378.55,0,1378.55,3.0
+Centro-Oeste,Casa e Decoração,E-commerce,Pix,Entregue,3,228.01,10,615.63,3.7
+Centro-Oeste,Eletrônicos,Loja Física,Cartão de Débito,Entregue,1,670.26,10,603.23,4.2
+Sudeste,Informática,WhatsApp,Cartão de Crédito,Entregue,3,1144.50,5,3261.82,3.0
+Sul,Eletrônicos,E-commerce,Pix,Processando,5,1211.46,10,5451.57,3.9
+Sudeste,Informática,E-commerce,Cartão de Débito,Processando,3,600.44,5,1711.25,
+Centro-Oeste,Eletrônicos,E-commerce,Cartão de Débito,Entregue,1,762.38,10,686.14,4.3
+Nordeste,Casa e Decoração,E-commerce,Pix,Entregue,1,247.45,20,197.96,3.5
+Sudeste,Casa e Decoração,Loja Física,Pix,Em Trânsito,1,171.52,5,162.94,
+Sul,Informática,E-commerce,Cartão de Débito,Entregue,3,704.50,10,1902.15,4.5
+Norte,Eletrônicos,Marketplace,Pix,Entregue,3,788.44,10,2128.79,4.1
+Sul,Acessórios,E-commerce,Cartão de Débito,Entregue,2,31.88,5,60.57,4.0
+Nordeste,Informática,E-commerce,Cartão de Débito,Entregue,1,493.33,15,419.33,4.4
+Sudeste,Casa e Decoração,Loja Física,Pix,Entregue,3,245.78,5,700.47,3.8
+Sul,Eletrônicos,E-commerce,Cartão de Crédito,Entregue,2,1046.01,20,1673.62,3.8
+Nordeste,Escritório,WhatsApp,Boleto,Em Trânsito,1,292.07,10,262.86,5.0
+Sudeste,Informática,WhatsApp,Pix,Entregue,3,1183.78,0,3551.34,5.0
+Sul,Acessórios,Loja Física,Cartão de Crédito,Entregue,1,86.95,0,86.95,5.0
+Centro-Oeste,Casa e Decoração,E-commerce,Cartão de Débito,Entregue,2,287.63,,575.26,3.4
+Sul,Casa e Decoração,WhatsApp,Boleto,Entregue,5,525.52,15,2233.46,4.6
+Centro-Oeste,Casa e Decoração,Loja Física,Pix,Entregue,4,372.45,20,1191.84,3.5
+Nordeste,Informática,E-commerce,Pix,Entregue,2,512.91,5,974.53,4.6
+Sudeste,Eletrônicos,Loja Física,Pix,Entregue,4,352.85,15,1199.69,4.7
+Centro-Oeste,Escritório,WhatsApp,Cartão de Débito,Em Trânsito,1,187.64,10,168.88,
+Sudeste,Informática,Marketplace,Cartão de Débito,Entregue,4,931.98,5,3541.52,3.7
+Sul,Informática,WhatsApp,Cartão de Débito,Em Trânsito,5,1038.91,0,5194.55,4.2
+Centro-Oeste,Escritório,WhatsApp,Pix,Entregue,1,370.07,10,333.06,3.9
+Sudeste,Casa e Decoração,Loja Física,Cartão de Débito,Em Trânsito,1,183.61,0,183.61,4.5
+Nordeste,Eletrônicos,Marketplace,Pix,Entregue,1,1400.02,0,1400.02,4.6
+Sudeste,Eletrônicos,E-commerce,Cartão de Crédito,Entregue,3,535.02,10,1444.55,4.1
+Sudeste,Escritório,WhatsApp,Pix,Em Trânsito,1,406.77,0,406.77,5.0
+Centro-Oeste,Informática,Marketplace,Pix,Entregue,1,1028.88,10,925.99,3.8
+Centro-Oeste,Escritório,E-commerce,Boleto,Em Trânsito,2,175.20,10,315.36,
+Sudeste,Escritório,E-commerce,Cartão de Crédito,Entregue,2,207.57,20,332.11,4.0
+Nordeste,Acessórios,E-commerce,Cartão de Débito,Entregue,2,99.94,10,179.89,3.5
+Sudeste,Informática,Marketplace,Pix,Entregue,2,947.98,15,1611.57,3.8
+Sudeste,Escritório,E-commerce,Pix,Entregue,25,1371.43,10,30857.17,4.8
+Sudeste,Casa e Decoração,Loja Física,Cartão de Débito,Entregue,2,376.49,0,752.98,4.6
+Nordeste,Informática,Loja Física,Cartão de Crédito,Entregue,3,619.76,10,1673.35,4.5
+Sudeste,Informática,E-commerce,Pix,Em Trânsito,3,508.70,5,1449.79,4.6
+Sudeste,Escritório,WhatsApp,Cartão de Crédito,Cancelado,1,357.24,10,321.52,1.3
+Sudeste,Escritório,E-commerce,Boleto,Entregue,1,306.53,20,245.22,5.0
+Sudeste,Eletrônicos,E-commerce,Cartão de Crédito,Entregue,1,1409.63,20,1127.70,4.4
+Sul,Escritório,WhatsApp,Pix,Em Trânsito,1,400.92,5,380.87,4.4
+Sudeste,Casa e Decoração,Loja Física,Cartão de Débito,Entregue,2,316.06,20,505.70,3.9
+Sul,Escritório,E-commerce,Boleto,Entregue,3,331.03,10,893.78,5.0
+Nordeste,Eletrônicos,E-commerce,Pix,Entregue,2,807.09,10,1452.76,4.7
+Sudeste,Acessórios,E-commerce,Pix,Entregue,2,147.64,5,280.52,4.3
+Sul,Escritório,Loja Física,Boleto,Em Trânsito,1,71.78,10,64.60,3.2
+Centro-Oeste,Informática,Loja Física,Pix,Entregue,2,464.97,20,743.95,3.5
+Sudeste,Eletrônicos,Loja Física,Pix,Entregue,6,386.85,0,2321.10,5.0
+Sudeste,Eletrônicos,WhatsApp,Cartão de Crédito,Entregue,1,1351.81,15,1149.04,4.2
+Nordeste,Escritório,E-commerce,Pix,Entregue,4,296.30,10,1066.68,3.6
+Nordeste,Informática,WhatsApp,Pix,Entregue,1,444.92,15,378.18,4.6
+Centro-Oeste,Casa e Decoração,E-commerce,Cartão de Débito,Entregue,2,86.56,20,138.50,3.4
+Sudeste,Escritório,Marketplace,Cartão de Crédito,Entregue,8,90.53,5,688.03,3.4
+Nordeste,Informática,E-commerce,Cartão de Crédito,Entregue,1,1039.82,0,1039.82,4.0
+Norte,Informática,WhatsApp,Cartão de Crédito,Entregue,2,666.94,,1267.19,3.9
+Sul,Acessórios,Loja Física,Cartão de Débito,Processando,4,67.82,15,230.59,3.6
+Sudeste,Eletrônicos,WhatsApp,Cartão de Débito,Entregue,5,1052.13,20,4208.52,5.0
+Sul,Informática,Loja Física,Cartão de Crédito,Entregue,1,515.00,5,489.25,3.8
+Nordeste,Eletrônicos,WhatsApp,Cartão de Crédito,Em Trânsito,3,731.71,5,2085.37,4.0
+Sul,Eletrônicos,Loja Física,Cartão de Crédito,Processando,2,1302.80,20,2084.48,
+Sudeste,Eletrônicos,Marketplace,Boleto,Entregue,1,1194.38,15,1015.22,3.5
+Centro-Oeste,Acessórios,Loja Física,Pix,Entregue,5,142.71,0,713.55,3.2
+Sul,Eletrônicos,WhatsApp,Pix,Entregue,8,385.74,0,3085.92,3.3
+Centro-Oeste,Eletrônicos,WhatsApp,Pix,Entregue,2,450.32,5,855.61,4.5
+Sudeste,Eletrônicos,Marketplace,Cartão de Crédito,Entregue,1,1348.01,20,1078.41,3.7
+Nordeste,Acessórios,Loja Física,Pix,Entregue,6,36.45,10,196.83,3.7
+Nordeste,Informática,E-commerce,Cartão de Débito,Entregue,2,578.54,5,1099.23,3.7
+Sudeste,Casa e Decoração,E-commerce,Cartão de Débito,Entregue,5,63.97,0,319.85,4.6
+Centro-Oeste,Casa e Decoração,WhatsApp,Boleto,Em Trânsito,4,172.76,5,656.49,
+Nordeste,Escritório,WhatsApp,Cartão de Crédito,Entregue,3,359.38,0,1078.14,3.9
+Sul,Casa e Decoração,E-commerce,Pix,Em Trânsito,25,1125.99,10,25334.78,4.9
+Sudeste,Eletrônicos,Marketplace,Boleto,Cancelado,5,625.32,0,3126.60,1.7
+Sudeste,Casa e Decoração,E-commerce,Cartão de Crédito,Entregue,4,254.73,10,917.03,4.7
+Sudeste,Eletrônicos,Loja Física,Cartão de Crédito,Entregue,3,725.80,10,1959.66,4.5
+Sudeste,Eletrônicos,E-commerce,Cartão de Débito,Entregue,1,1350.85,0,1350.85,3.7
+Nordeste,Escritório,E-commerce,Pix,Entregue,1,418.47,5,397.55,3.7
+Centro-Oeste,Eletrônicos,Loja Física,Cartão de Crédito,Em Trânsito,2,1386.79,5,2634.90,4.9
+Centro-Oeste,Escritório,Marketplace,Pix,Entregue,2,126.48,5,240.31,3.6
+Centro-Oeste,Eletrônicos,WhatsApp,Cartão de Crédito,Cancelado,2,699.65,5,1329.33,
+Norte,Acessórios,WhatsApp,Pix,Entregue,8,124.12,0,992.96,4.3
+Sudeste,Escritório,E-commerce,Cartão de Débito,Entregue,5,125.98,10,566.91,3.7
+Nordeste,Casa e Decoração,Loja Física,Pix,Cancelado,2,543.89,5,1033.39,1.2
+Centro-Oeste,Eletrônicos,E-commerce,Cartão de Débito,Entregue,1,298.46,5,283.54,4.2
+Nordeste,Escritório,WhatsApp,Cartão de Crédito,Entregue,6,233.94,0,1403.64,3.4
+Nordeste,Acessórios,Loja Física,Pix,Entregue,8,29.83,15,202.84,3.9
+Nordeste,Informática,Marketplace,Pix,Entregue,3,317.45,10,857.11,4.3
+Sul,Escritório,E-commerce,Cartão de Crédito,Entregue,1,342.41,5,325.29,3.0
